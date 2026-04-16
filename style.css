@@ -1,0 +1,124 @@
+/* ESTILOS GENERALES */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f6;
+    padding: 30px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.contenedor-principal {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex; /*flex solo para poner una tarjeta al lado de la otra */
+    justify-content: center;
+    gap: 50px;
+}
+
+.subtitulo {
+    text-align: center;
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+/* Estilo base de las tarjetas */
+.tarjeta {
+    background-color: #fff;
+    width: 280px;
+    height: 480px; /* Altura uniforme*/
+    border-radius: 15px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.imagen-placeholder {
+    background-color: #cccccc;
+    height: 160px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #555;
+    font-size: 18px;
+}
+
+.titulo-producto {
+    color: #006045; /* Verde oscuro */
+    text-align: center;
+    font-size: 24px;
+    margin: 20px 0 10px 0;
+}
+
+.descripcion {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.precio {
+    text-align: center;
+    color: #ff6d00; /* Naranja */
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+.btn-comprar {
+    background-color: #ff6d00;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* LÓGICA CON FLOAT*/
+.tarjeta-float .imagen-placeholder {
+    float: left;
+    width: 100%;
+}
+
+.tarjeta-float .contenido {
+    float: left;
+    width: 100%;
+    /* Altura fija para el contenido para que el botón siempre 
+       quede en el mismo lugar al final (alineación inferior manual) */
+    height: 190px; 
+}
+
+.tarjeta-float .pie-tarjeta {
+    float: left;
+    width: 100%;
+}
+
+.clear {
+    clear: both;
+}
+
+/*LÓGICA CON FLEXBOX */
+.tarjeta-flex {
+    display: flex;
+    flex-direction: column; /* Elementos uno debajo del otro */
+}
+
+.tarjeta-flex .contenido {
+    /* flex-grow: 1 hace que esta sección crezca y ocupe 
+       todo el espacio disponible, empujando el footer hacia abajo */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra el texto verticalmente en ese espacio */
+}
+
+.tarjeta-flex .pie-tarjeta {
+    margin-top: auto; /* Refuerza que el botón se mantenga abajo */
+}
